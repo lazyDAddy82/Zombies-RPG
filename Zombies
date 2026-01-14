@@ -1,0 +1,40 @@
+# toolbox.py
+# Reusable helper functions for input, menus, and safety checks.
+
+def get_int(prompt, min_val=None, max_val=None):
+    """Ask user for an integer until valid (and within optional bounds)."""
+    while True:
+        raw = input(prompt).strip()
+        try:
+            n = int(raw)
+        except ValueError:
+            print("❌ Please enter a whole number.")
+            continue
+
+        if min_val is not None and n < min_val:
+            print(f"❌ Must be at least {min_val}.")
+            continue
+        if max_val is not None and n > max_val:
+            print(f"❌ Must be at most {max_val}.")
+            continue
+        return n
+
+
+def menu(title, options):
+    """
+    Display a menu and return the chosen index (0-based).
+    options = ["Attack", "Use Potion", "Run"]
+    """
+    print("\n" + title)
+    for i, opt in enumerate(options, start=1):
+        print(f"  {i}) {opt}")
+    choice = get_int("Choose: ", 1, len(options))
+    return choice - 1
+
+
+def pause():
+    input("\nPress Enter to continue...")
+
+
+def clamp_min(value, minimum):
+    return value if value >= minimum else minimum
